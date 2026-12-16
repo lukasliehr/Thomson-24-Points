@@ -1,0 +1,32 @@
+Wed Dec 16 08:56:35 UTC 2026
+Route local, WORKERS=12 THREADS_PER_PART=4
+Python 3.12.16
+g++ (conda-forge gcc 15.3.0-7) 15.3.0
+Thomson N=24, local verification
+51baaebde37091d5401edf39d835f5289584225d8298be06dd59cc6cb3455a0d
+Stationary orbit. Each displayed floor has error in (0,10^-100).
+b 0.5124883051913102340046457412108865422561294201098534949243530068810839029252345622222133800395126127
+c 0.2904681240120414677141352658121237448168988075888272239904145263153759301498659254680705944835588151
+E 223.3470740518051052176000820558607595562967128190082722944411758608057026446940478188235823653525153648
+Symmetry and convex hull. Proper octahedral, 60 edges, 6 squares, 32 triangles.
+Local comparison verified. Position radius 0.145, Gram radius 0.409, growth 0.0007.
+Distance up to 0.04 from any octahedral orbit. 54 triangles local, 349 above 223.348.
+Scalar inequality verified in 169 leaves.
+Stationary orbit. Each displayed floor has error in (0,10^-100).
+b 0.5124883051913102340046457412108865422561294201098534949243530068810839029252345622222133800395126127
+c 0.2904681240120414677141352658121237448168988075888272239904145263153759301498659254680705944835588151
+E 223.3470740518051052176000820558607595562967128190082722944411758608057026446940478188235823653525153648
+Quadratic, cubic and quartic coefficients verified.
+Integer Schur test 1 1 dimension 360
+Integer Schur test 1 -1 dimension 342
+Integer Schur test -1 1 dimension 324
+Integer Schur test -1 -1 dimension 342
+Stationary comparison verified under the 0.811 product bound.
+Position radius 0.37, Gram radius 1.04, growth 0.00004.
+PASS. Local results only. Global coverage requires a complete replay.
+
+real	0m13.716s
+user	0m13.618s
+sys	0m0.100s
+Exit status 0
+Wed Dec 16 08:56:49 UTC 2026

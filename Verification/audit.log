@@ -1,0 +1,95 @@
+order  all-splits  degrees-4-to-7
+    6           1               1
+    7           1               1
+    8           2               2
+    9           4               4
+   10          10               9
+   11          25              21
+   12          87              65
+   13         313             183
+   14        1357             608
+   15        6244            1978
+   16       30926            6748
+PASS. Both sets of full adjacency keys agree at each order through 16.
+Checking mixed9_.516_.54.json
+  radial checks S 3
+  radial checks D 3
+  radial checks X 21
+  radial checks Y 21
+Uniform loss per triple 1/1000000
+SSD boxes 15 maximum depth 7
+SXX boxes 1649 maximum depth 18
+DXX boxes 3709 maximum depth 21
+XXY boxes 9805 maximum depth 24
+YYY boxes 8617 maximum depth 21
+PASS. Lower bound 2233789785665 / 10^10 rounded down.
+Checking 5210-8110-9f.json
+  radial checks S 3
+  radial checks D 3
+  radial checks X 21
+  radial checks Y 21
+Uniform loss per triple 1/1000000
+SSD boxes 23 maximum depth 11
+SXX boxes 2501 maximum depth 18
+DXX boxes 671 maximum depth 21
+XXY boxes 10949 maximum depth 29
+YYY boxes 14599 maximum depth 29
+PASS. Lower bound 2233472714207 / 10^10 rounded down.
+Checking mixed9_.509_.542.json
+  radial checks S 3
+  radial checks D 3
+  radial checks X 21
+  radial checks Y 21
+Uniform loss per triple 3/500000
+SSD boxes 15 maximum depth 7
+SXX boxes 1873 maximum depth 18
+DXX boxes 3111 maximum depth 21
+XXY boxes 7157 maximum depth 23
+YYY boxes 6461 maximum depth 20
+PASS. Lower bound 2233509595246 / 10^10 rounded down.
+Positive H intervals 10
+Nodes 25817 height discards 295 positive leaves 12614
+PASS. Face slack at least 6666813318041856825/309485009821345068724781056
+main depth 3 weight 291267/250000 rows 1008
+main depth 5 weight 291267/250000 rows 4032
+harder depth 3 weight 533871/500000 rows 1008
+harder depth 5 weight 533871/500000 rows 4032
+long2 depth 3 weight 991921/1000000 rows 1008
+long2 depth 5 weight 991921/1000000 rows 4032
+Pass 0 depth 5 weight 26/25 rows 2240
+Pass 1 depth 5 weight 11/10 rows 2240
+Pass 2 depth 6 weight 28/25 rows 4480
+Pass 3 depth 6 weight 24/25 rows 4480
+Pass 4 depth 6 weight 63/50 rows 4480
+PASS. Exact equality for 15120 shared and 17920 individual control rows.
+Input reconstructed from archived positions and keys
+Input SHA-256 de326686aadbdd9eed8791b6d3a13c78587d361bb1dc96da6b683d42164e4cb7
+Pass 0 excluded 2349 retained 61050 minimum excess in billionths 815
+Pass 1 excluded 60788 retained 262 minimum excess in billionths 29691
+Pass 2 excluded 91 retained 171 minimum excess in billionths 40090
+Pass 3 excluded 13 retained 158 minimum excess in billionths 172438
+Pass 4 excluded 2 retained 156 minimum excess in billionths 79973
+PASS. All 63,243 individual exclusions and the ordered handoff to 156 rows.
+Independent terminal audit. Stationary d54, all roles, corner angle at most 2.68.
+final24.xz SHA-256 f457f1749ffec356539654c6ddc34114b90e651b7e85761276f408abc62564bc
+final24.split.json SHA-256 9d6b18391bd740c084fb43a9a29ffe09b9b31a7e519832bee8bc4fd659aceb00
+Assumed side shell .60,.57,.57 and diagonal band none
+Supplementary inequalities 88 including 59 force cuts.
+Verified 2463 entries of the 45 star matrices in six independent variables.
+Verified 119416 force polynomials by directed expansion.
+Triangles checked 2024, including 24 corners in six roles each.
+Ordinary triangle tail <= 0.0002116964222660
+Pairs checked 276, including 144 with signed role credits.
+Signed role credit >= 1.524178897702507928
+Ordinary pair loss <= 0.0000000082010095
+Squared penalty 573/477803
+Energy minus penalty >= 223.346429715121538322
+The requested decimal floor agrees.
+Stationary threshold margin >= 0.000652760039741347
+Unordered Gram error below 0.732999401656
+PASS. The supplied hypotheses imply the stationary theorem.
+PASS. All selected audit calculations completed.
+
+real	4m52.738s
+user	4m12.045s
+sys	0m4.068s

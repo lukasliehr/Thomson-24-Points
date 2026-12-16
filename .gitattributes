@@ -1,0 +1,7 @@
+# The integrity check reads the committed bytes, including line endings.
+* -text
+*.pdf binary
+*.gz binary
+*.zip binary
+*.xz binary
+*.tar binary
