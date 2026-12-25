@@ -1,8 +1,21 @@
-.venv/
+# Lean build output and downloaded dependencies
+.lake/
+
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local files
 __pycache__/
 *.pyc
-/Verification/runs/
-/Witnesses/archive/
-/Witnesses/*.tar.xz
-/AnalyticArguments/tmp/
-/Witnesses/.download.*/
+.DS_Store
+
+# The data modules of the certificates are unpacked from Certificates/**/*.lean.xz into
+# LeanCode/T24 and LeanCode/P24 by Certificates/unpack.py. The file LeanCode/.gitignore lists them.

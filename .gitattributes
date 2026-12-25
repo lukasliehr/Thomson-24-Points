@@ -1,7 +1,4 @@
-# The integrity check reads the committed bytes, including line endings.
+# Every file is stored and checked out byte for byte: Certificates/MANIFEST.sha256 binds the Lean modules by their bytes.
 * -text
 *.pdf binary
-*.gz binary
-*.zip binary
-*.xz binary
-*.tar binary
+*.xz binary -delta

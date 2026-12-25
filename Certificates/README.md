@@ -1,35 +1,82 @@
-# Guide to the finite checks
+# Certificates
 
-The [manuscript](../AnalyticArguments/PROOF.md) gives the analytic implications. This directory contains the checking code and the data for them. The [root launcher](../check.sh) copies just the files in [SHA256SUMS](SHA256SUMS) into a fresh directory, checks them there and calls [replay.sh](replay.sh). For setup and the two full routes, see [VERIFY.md](../VERIFY.md).
+The computational part of the proof consists of exact data on which the Lean kernel evaluates
+checkers. The checkers and the theorems that derive a mathematical statement from an accepted check
+are in [LeanCode](../LeanCode). This folder holds the data: 336 Lean modules, stored compressed.
 
-## Dependencies in proof order
+The modules of this folder are modules of the Lake libraries `T24` and `P24`. A packed file has the
+full name of its module: `Certificates/Search/T24.Walk.W000.lean.xz` is the module `T24.Walk.W000`,
+and Lean needs it as `LeanCode/T24/Walk/W000.lean`. The program [unpack.py](unpack.py) writes these
+files. The folders below only sort the packed files.
 
-| Sections | Conclusion | Main entry points |
-|:---|:---|:---|
-| 2–3 | Orbit enclosure, optimal alignment, stationary radius 1.04 | [local](local/check.py), [stationary](stationary/verify.py), [scalar remainder](stationary/scalar.py), [quartic positivity](stationary/symmetry.py) |
-| 4–5 | Distinct products below .811, covering above .84, minimum degree four | [pair](pair/check.py), [occupancy](moments/check_occ.py) |
-| 6–8 | Threshold count, crossing exclusions and exposure, matching property | [faces](bounds/faces.py), [three crossings](dimer/replay.sh), [exposure](dimer/proof/block.py), [stereographic bounds](geometry/check_nonedge.py) |
-| 9–10 | Degrees at most seven, no separating triangle or adjacent degree-four vertices, sharper nonedge bounds | [degree](degree/check.py), [face geometry](maps/geometry.py), [adjacent vertices](maps/check_twin.py), [gaps](maps/gaps.py) |
-| 11 | Exhaustive triangulation list | [generator](maps/census.cpp), [three digests](maps/streams.sha256) |
-| 12 | Shared area polynomial, harmonic bounds, ordered graph elimination | [face](bulk/face.py), [shared sweep](bulk/replay.sh), [individual verifier](area/certify.py), [integer kernel](area/check_bound.cpp) |
-| 13 | Explicit embeddings and failure orbits | [assignment search](candidateD/audit.py), [marks](candidateD/blocking.py), [label check](candidateD/bridge.py) |
-| 14 | Exclusion of other hulls and coverage at .54 | [angular ledger](last/ledger.py), [assembly](last/check.py), [interval kernel](last/box.cpp) |
-| 15 | Convex quadrilaterals, corner and solid angle bounds | [corner orbits](candidateD/flags.py), [corner exclusions](last/angles.py), [upper](labelled/solid.py), [lower](labelled/checksolid.py) |
-| 16 | Boundary and common sides, six opposite-pair comparisons, assignment switches | [rim](last/rim.py), [opposites](last/opposites.py), [common](last/orbit.py), [switching](last/free57.py) |
-| 17–20 | Labelled positive kernels, frame and quartic inequalities | [typed algebra](labelled/check16.py), [frame](labelled/check_channels.py), [quartic](labelled/check_quartic7.py) |
-| 21–22 | Signed tangent-force inequalities and four-site comparisons | [radial checks](forcecuts/verify.py), [star matrices](labelled/starmodel.py), [corner transfers](labelled/cornercheck.py) |
-| 23 | A single penalized bound using the full set of roles | [command](allroles.sh), [driver](labelled/check.py), [signed credits](labelled/jointcheck.py) |
+A name such as S31 is that of a proposition of
+[AnalyticArguments/analytic_arguments.pdf](../AnalyticArguments/analytic_arguments.pdf) and of its
+Lean form in [LeanCode/P24/Interface.lean](../LeanCode/P24/Interface.lean).
 
-Section 10's cone argument uses only separation, the hull edge interval and minimum degree. It can therefore be used in the matching proof of Section 8. The earlier order of some computations in the shell scripts is immaterial to this logical dependence.
+| Folder | Statement and data | Modules | MB unpacked | MB stored | Main theorems |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Search](Search) | S31. The search through the triangulations: it starts with the octahedron, adds one vertex after the other, and shows that every triangulation that can still occur is one of 33,530 stored triangulations. `T24.Data.Keys` is the list of these triangulations, `T24.Data.Roots` lists the 6,689 places at which the search is cut into pieces, and the 47 files `T24.Walk.W…` contain the searches below these places | 49 | 15.7 | 2.9 | `T24.roots_traversed`, `P24.Walk.s31` |
+| [Classes](Classes) | S34. 88 energy bounds, each for all triangulations with given numbers of vertices of degree 4 and of degree 7, at least two of degree 7, and in some cases with a given number of edges between vertices of degree 7. They show that such a triangulation has a reduction that leads back into the search | 1 | 0.3 | 0.04 | `T24.classes_ok`, `P24.Class.s34` |
+| [Individual](Individual) | S35. One energy bound for each of 33,374 of the 33,530 triangulations, which excludes it. The files `T24.Ind.A…` treat 32,352 triangulations in 1,048 blocks of up to 32, the files `T24.Ind.B…` treat 1,022 triangulations in 32 blocks with larger matrices and a finer table of polynomials, and `T24.Data.Lists` says which triangulation belongs to which block | 143 | 59.3 | 27.8 | `T24.keys_certified`, `P24.Ind.dataCert` |
+| [Angles](Angles) | S42. The other 156 triangulations. The 76 files `T24.Ang.F…` contain 503 cases with trees of energy bounds that use the angles of the faces: one case for 149 of the triangulations and 354 cases for the other seven. `P24.AngData` shows that these cases are all that can occur for the seven, and `T24.NodeData` contains values of the angles at the nodes of a grid | 78 | 10.9 | 4.8 | `T24.angular_certified`, `P24.Ang.specials_closed` |
+| [Prices](Prices) | S25 and S26. 33 tables of prices (`T24.Price.Tabs`), which are lower bounds for the contributions of the faces, of the pairs of points that are not joined by an edge, and of the vertices to the energy. The files `P24.PriceCell…`, `P24.PriceFace…` and `P24.PricePair…` prove the prices of 752 faces and the 1,584 prices of pairs, and `P24.PriceArea` proves the inequality between the angles of a face and its sides on which S25 rests. For the other tables of this folder see below | 37 | 16.6 | 3.1 | `P24.PriceCalc.faceP`, `P24.Price.pairP`, `P24.PriceCalc.area_ineq` |
+| [Distances](Distances) | Energy bounds with marked points or marked pairs: no two points are too close to each other (S09, `P24.SepFarData`), every spherical cap of height 0.84 contains a point (S10, `P24.SepHoleA`, `P24.SepHoleB`), two short arcs between points do not cross (S14, `P24.CrossBData`, `P24.CrossCData`), and every face has at least two short sides (S17, `P24.CountData`). The checks of these data are in the modules `P24.SepFarCell…`, `P24.CrossBCell…`, `P24.CountCell…` and others of [LeanCode/P24](../LeanCode/P24) | 6 | 0.4 | 0.1 | `P24.Sep.s09`, `P24.Sep.s10`, `P24.Cross.s14`, `P24.Count.s17` |
+| [Final](Final) | S50. The last triangulation: an energy bound with a penalty for the distance from the configuration of the theorem. It consists of inequalities for 92 kinds of triples (`P24.TermCell…`) and for 29 kinds of pairs (`P24.TermPairs…`), positive semidefinite matrices (`P24.TermPsd`) and approximations of the forces (`P24.TermEnvDat`, `P24.TermCondDat`); `P24.TermDat` contains the numbers that all of them share | 20 | 6.1 | 2.6 | `P24.Term.valid`, `P24.Term.s50` |
+| [Local](Local) | S08. The comparison near the configuration of the theorem: a positive semidefinite matrix of order 288 (`P24.RefGramData`) and tables of the coefficients of the polynomial to which it belongs (`P24.RefTabData`) | 2 | 1.3 | 0.2 | `P24.Ref.gram_ok`, `P24.Ref.s08` |
+| all | | 336 | 110.4 | 41.6 | |
 
-## Data flow
+A *triangulation* is here a triangulation of the sphere with 24 vertices, 66 edges and 44 faces. The
+convex hull of a configuration of low energy in equilibrium gives one, if its faces with more than
+three corners are cut into triangles.
 
-The master [first-stage script](foundations.sh) generates the three ordered graph6 streams. It checks all three digests. The [shared sweep](bulk/replay.sh) tests every graph and preserves the order of the survivors. The first input for the five individual passes is its concatenated 63,399-key output. Each retained list must be an ordered subsequence. For every omitted record the corresponding matrix factors must give a strict lower bound. After pass 4 the verifier compares the survivors directly with [pass4.g6](area/pass4.g6).
+The folder `Prices` also contains the tables `T24.Price.Grid`, `T24.Price.Cells` and
+`T24.Price.Facts`. The programs of [LeanCode/T24/Price.lean](../LeanCode/T24/Price.lean) use them in
+three checks of every price table, whose results are joined in
+[LeanCode/T24/Price/All.lean](../LeanCode/T24/Price/All.lean). From these checks the proof takes the
+inequalities for the prices of the vertices, which do not depend on the numbers in the three tables.
+The prices of the faces and of the pairs come from the files `P24.Price…`. They use only one of these
+tables, the Legendre polynomials `T24.Price.PBN`, and `P24.Price.PBN_eq` proves that it is right. The
+proof needs no statement about the other numbers in the three tables.
 
-The compact route constructs proposed factors in [targeted.py](area/targeted.py) and [oracle.cpp](area/oracle.cpp). The direct route reads the [recorded factors](../Witnesses/README.md). Both use the same integer acceptance kernel, which operates on the complete univariate tables. No score returned by the numerical optimizer occurs in the mathematical proof.
+An earlier computer-assisted proof of the theorem exists, with its own certificates. The Lean proof
+does not use its programs or results: every statement that this repository derives from data is
+checked by the Lean kernel on the data of this folder and of `LeanCode`.
 
-Graph rows in [cuts.json](candidateD/cuts.json) start at one. Vertex and edge indices start at zero. The edge order is lexicographic on increasing pairs. The file records actual permutations and diagonal sets. The programs regenerate the assignments, image orbits and marked cases. The [additional coverage check](../Verification/coverage.py) uses a separate enumeration of the adjacency-preserving permutations.
+## Data modules
 
-The eight trees or lists of angular witnesses in [last](last/) use the same C++ interval kernel. The input domains are reconstructed by the Python drivers. The same energy ceiling, 223.347074052, is used throughout. The three angular Python assemblies differ in the extra domain or linear terms they accept.
+A data module contains natural numbers, most of them in hexadecimal notation, definitions that
+arrange them, and in most cases theorems that the Lean kernel proves by evaluating a checker on the
+data, theorems of the form `check data = true := by decide +kernel`. Some modules contain only data,
+and the theorems are in other modules of their family. These theorems bind the data to the proof: the
+theorem on the 24 points follows from them, and it contains no assumption about the data. All data
+modules were written by programs. The header of some modules names its program; the programs are not
+part of this repository, and nothing in the verification depends on them: Lean checks the modules as
+they are.
 
-The last comparison uses [final24.xz](labelled/final24.xz) and [final24.split.json](labelled/final24.split.json). Its compressed blocks are expanded on all 276 pairs and 2,024 triples. The option `--all-roles` prevents any credit for an unproved count of large diagonals or small sides. The names of some inherited helpers, including `check16.py`, reflect their original format. The supported calculation uses the arguments in [allroles.sh](allroles.sh). The [sources](../SOURCES.md) detail the provenance.
+The certificates with little data are in the folders of [LeanCode](../LeanCode) as plain files. These are
+in particular the critical point and its digits (S02, `P24.RefData`), the degrees of the vertices
+(S20 and S21, `P24.PlanDegData`, `P24.PlanTwinData`), the squares and the pairs with one common
+neighbour (S22 and S24, `P24.PlanQuadData`, `P24.PlanOneData`), and polynomials below the area of a
+triangle (S17 and S50, `P24.CountAreaData`, `P24.TermAreaDat`, `P24.PlanRowADat`).
+
+## Unpacking
+
+Lean needs the data modules as `.lean` files. From the root of the repository:
+
+```sh
+python3 Certificates/unpack.py
+```
+
+This writes the 336 data modules into `LeanCode/T24` and `LeanCode/P24` and then compares all 918
+modules of the four libraries with [MANIFEST.sha256](MANIFEST.sha256), which lists the SHA-256 of
+every module, a data module in its unpacked form. The program needs Python 3 only.
+
+```sh
+python3 Certificates/unpack.py --check    # only compare the modules with the manifest
+python3 Certificates/unpack.py --clean    # remove the unpacked modules again
+```
+
+On Linux the comparison can also be made from the root of the repository by
+`sha256sum --quiet -c Certificates/MANIFEST.sha256`. The file
+[LeanCode/.gitignore](../LeanCode/.gitignore) keeps the unpacked modules out of the repository. No
+packed file is larger than 1 MB.

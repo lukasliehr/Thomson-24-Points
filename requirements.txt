@@ -1,5 +1,0 @@
-# Versions used for both replays on Python 3.12.16.
-python-flint==0.8.0
-gmpy2==2.3.2
-# Needed for compact recovery and the supplementary audits.
-numpy==2.5.5

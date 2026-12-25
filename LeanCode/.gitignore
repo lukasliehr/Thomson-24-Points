@@ -1,0 +1,37 @@
+# The data modules of the certificates, which Certificates/unpack.py writes into this folder
+# from the files Certificates/*/*.lean.xz. Every other Lean file of this folder is tracked.
+*.lean.part
+
+/P24/AngData.lean
+/P24/CountData.lean
+/P24/CrossBData.lean
+/P24/CrossCData.lean
+/P24/PriceArea.lean
+/P24/PriceCellTab.lean
+/P24/PriceCell[0-9]*.lean
+/P24/PriceFace[0-9]*.lean
+/P24/PricePair[0-9]*.lean
+/P24/RefGramData.lean
+/P24/RefTabData.lean
+/P24/SepFarData.lean
+/P24/SepHoleA.lean
+/P24/SepHoleB.lean
+/P24/TermCell[0-9]*.lean
+/P24/TermCondDat.lean
+/P24/TermDat.lean
+/P24/TermEnvDat.lean
+/P24/TermPairs[0-9]*.lean
+/P24/TermPsd.lean
+/T24/Ang/F[0-9]*.lean
+/T24/Data/Classes.lean
+/T24/Data/Keys.lean
+/T24/Data/Lists.lean
+/T24/Data/Roots.lean
+/T24/Ind/A[0-9]*.lean
+/T24/Ind/B[0-9]*.lean
+/T24/NodeData.lean
+/T24/Price/Cells.lean
+/T24/Price/Facts.lean
+/T24/Price/Grid.lean
+/T24/Price/Tabs.lean
+/T24/Walk/W[0-9]*.lean

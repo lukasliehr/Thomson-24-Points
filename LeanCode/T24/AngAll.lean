@@ -1,0 +1,86 @@
+import T24.Ang.F000
+import T24.Ang.F001
+import T24.Ang.F002
+import T24.Ang.F003
+import T24.Ang.F004
+import T24.Ang.F005
+import T24.Ang.F006
+import T24.Ang.F007
+import T24.Ang.F008
+import T24.Ang.F009
+import T24.Ang.F010
+import T24.Ang.F011
+import T24.Ang.F012
+import T24.Ang.F013
+import T24.Ang.F014
+import T24.Ang.F015
+import T24.Ang.F016
+import T24.Ang.F017
+import T24.Ang.F018
+import T24.Ang.F019
+import T24.Ang.F020
+import T24.Ang.F021
+import T24.Ang.F022
+import T24.Ang.F023
+import T24.Ang.F024
+import T24.Ang.F025
+import T24.Ang.F026
+import T24.Ang.F027
+import T24.Ang.F028
+import T24.Ang.F029
+import T24.Ang.F030
+import T24.Ang.F031
+import T24.Ang.F032
+import T24.Ang.F033
+import T24.Ang.F034
+import T24.Ang.F035
+import T24.Ang.F036
+import T24.Ang.F037
+import T24.Ang.F038
+import T24.Ang.F039
+import T24.Ang.F040
+import T24.Ang.F041
+import T24.Ang.F042
+import T24.Ang.F043
+import T24.Ang.F044
+import T24.Ang.F045
+import T24.Ang.F046
+import T24.Ang.F047
+import T24.Ang.F048
+import T24.Ang.F049
+import T24.Ang.F050
+import T24.Ang.F051
+import T24.Ang.F052
+import T24.Ang.F053
+import T24.Ang.F054
+import T24.Ang.F055
+import T24.Ang.F056
+import T24.Ang.F057
+import T24.Ang.F058
+import T24.Ang.F059
+import T24.Ang.F060
+import T24.Ang.F061
+import T24.Ang.F062
+import T24.Ang.F063
+import T24.Ang.F064
+import T24.Ang.F065
+import T24.Ang.F066
+import T24.Ang.F067
+import T24.Ang.F068
+import T24.Ang.F069
+import T24.Ang.F070
+import T24.Ang.F071
+import T24.Ang.F072
+import T24.Ang.F073
+import T24.Ang.F074
+import T24.Ang.F075
+/-! The 503 angular cases together. -/
+set_option maxRecDepth 100000
+namespace T24.Ang
+noncomputable section
+def groups : List (List Box) := [boxes0, boxes1, boxes2, boxes3, boxes4, boxes5, boxes6, boxes7, boxes8, boxes9, boxes10, boxes11, boxes12, boxes13, boxes14, boxes15, boxes16, boxes17, boxes18, boxes19, boxes20, boxes21, boxes22, boxes23, boxes24, boxes25, boxes26, boxes27, boxes28, boxes29, boxes30, boxes31, boxes32, boxes33, boxes34, boxes35, boxes36, boxes37, boxes38, boxes39, boxes40, boxes41, boxes42, boxes43, boxes44, boxes45, boxes46, boxes47, boxes48, boxes49, boxes50, boxes51, boxes52, boxes53, boxes54, boxes55, boxes56, boxes57, boxes58, boxes59, boxes60, boxes61, boxes62, boxes63, boxes64, boxes65, boxes66, boxes67, boxes68, boxes69, boxes70, boxes71, boxes72, boxes73, boxes74, boxes75]
+theorem groups_ok : All (All Passed) groups := ⟨all0, all1, all2, all3, all4, all5, all6, all7, all8, all9, all10, all11, all12, all13, all14, all15, all16, all17, all18, all19, all20, all21, all22, all23, all24, all25, all26, all27, all28, all29, all30, all31, all32, all33, all34, all35, all36, all37, all38, all39, all40, all41, all42, all43, all44, all45, all46, all47, all48, all49, all50, all51, all52, all53, all54, all55, all56, all57, all58, all59, all60, all61, all62, all63, all64, all65, all66, all67, all68, all69, all70, all71, all72, all73, all74, all75, trivial⟩
+/-- every angular case is closed -/
+theorem angular_passed : ∀ l ∈ groups, ∀ b ∈ l, Passed b := fun _ h => (groups_ok.mem _ h).mem
+end
+end T24.Ang
