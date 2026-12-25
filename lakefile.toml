@@ -1,0 +1,43 @@
+name = "Thomson24"
+version = "0.1.0"
+defaultTargets = ["Showcase", "Showcase_WithProofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+# The statement of the main theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase"
+
+# The same statement with its proof, which imports the libraries below.
+[[lean_lib]]
+name = "Showcase_WithProofs"
+
+# The reader of large hexadecimal numerals (`hex% "…"`), an elaborator.
+# It only produces `Nat` literals; the kernel checks every statement about them.
+[[lean_lib]]
+name = "CAPNumeral"
+srcDir = "LeanCode"
+globs = ["CAPNumeral.*"]
+
+# Checkers for the Lean kernel and their soundness theorems (general library).
+[[lean_lib]]
+name = "CAP"
+srcDir = "LeanCode"
+globs = ["CAP.+"]
+
+# The programs that the kernel evaluates and most of the certificates. This library does not use Mathlib.
+# In the folders LeanCode/T24 and LeanCode/P24 some modules are stored as they are. The data modules
+# of the certificates are written there by Certificates/unpack.py from the files Certificates/*/*.lean.xz.
+[[lean_lib]]
+name = "T24"
+srcDir = "LeanCode"
+globs = ["T24.+"]
+
+# The theorem for 24 points: the analytic part and the soundness theorems of the programs.
+[[lean_lib]]
+name = "P24"
+srcDir = "LeanCode"
+globs = ["P24.+"]
